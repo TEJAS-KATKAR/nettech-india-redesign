@@ -23,19 +23,6 @@ const Icon = ({ children, className }) => (
 const HeroBanner = () => {
   return (
     <div className="relative isolate">
-    {/* Background gradient */}
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 -top-[76px] -z-10 lg:-top-[88px] 2xl:-top-24 min-[1800px]:-top-[110px]"
-      style={{
-        background: `
-          radial-gradient(60% 55% at 0% 0%, #dbe4ff 0%, transparent 100%),
-          radial-gradient(50% 60% at 100% 30%, #d9f2fb 0%, transparent 100%),
-          radial-gradient(55% 50% at 75% 100%, #e9e3ff 0%, transparent 100%),
-          #f8faff
-        `,
-      }}
-    />
     <section className="mx-auto w-[92%] pb-8 pt-10 text-slate-900 lg:w-[85%] lg:pt-[clamp(2.5rem,5vw,7rem)]">
       <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr]">
         {/* Left */}

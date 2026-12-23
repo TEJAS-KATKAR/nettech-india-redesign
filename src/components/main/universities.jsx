@@ -23,7 +23,7 @@ const BOTTOM_ROW = CERTIFICATIONS.slice(10, 20);
 
 export default function Universities() {
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f6ff] via-[#fafbff] to-[#eef1fc] py-16 lg:py-24">
+    <section className="relative w-full overflow-hidden py-16 lg:py-24">
       <style>{`
         @keyframes slide-left {
           from { transform: translateX(0%); }
