@@ -26,10 +26,10 @@ const Header = () => {
     <header className="relative z-50 pt-3 lg:pt-6">
       <nav className="relative mx-auto flex h-16 w-[92%] items-center justify-between rounded-full border border-indigo-100 bg-white/80 pl-5 pr-2.5 shadow-lg shadow-indigo-900/5 backdrop-blur-md lg:w-[88%] lg:pl-8 2xl:h-[72px] min-[1800px]:h-[86px]">
         {/* Logo */}
-        <a href="#" className="flex shrink-0 items-center gap-2.5">
-          <img src={logo} alt="" className="h-10 w-auto min-[1800px]:h-9" />
+        <a href="#" className="flex shrink-0 items-center gap-2">
+          <img src={logo} alt="" className="h-11 w-auto min-[1800px]:h-9" />
           <span className="whitespace-nowrap text-lg font-light text-slate-900 min-[1800px]:text-xl">
-            <b className="font-bold">NetTech</b> India
+            <b className="font-bold text-[20px]">NetTech</b> India
           </span>
         </a>
 

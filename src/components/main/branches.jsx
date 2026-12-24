@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { MapPin, ArrowRight } from 'lucide-react'
 
-const files = import.meta.glob('../assets/branches/*.{png,jpg,jpeg,webp}', {
+const files = import.meta.glob('../../assets/branches/*.{png,jpg,jpeg,webp,avif}', {
   eager: true,
   import: 'default',
 })
@@ -14,13 +14,13 @@ for (const path in files) {
 // Order matters: first is branch1, last (Pune) is branch8
 // Replace each map value with that branch's Google Maps link
 const branches = [
-  { name: 'Thane', address: 'Thane branch address', map: 'PASTE_THANE_MAP_LINK' },
-  { name: 'Andheri', address: 'Andheri branch address', map: 'PASTE_ANDHERI_MAP_LINK' },
-  { name: 'Dadar', address: 'Dadar branch address', map: 'PASTE_DADAR_MAP_LINK' },
-  { name: 'Nerul', address: 'Nerul branch address', map: 'PASTE_NERUL_MAP_LINK' },
-  { name: 'Kalyan', address: 'Kalyan branch address', map: 'PASTE_KALYAN_MAP_LINK' },
-  { name: 'Borivali', address: 'Borivali branch address', map: 'PASTE_BORIVALI_MAP_LINK' },
-  { name: 'Ghatkopar', address: 'Ghatkopar branch address', map: 'PASTE_GHATKOPAR_MAP_LINK' },
+  { name: 'Thane', address: '203, Ratnamani Building, Dada Patil Wadi, Shivaji Nagar, Naupada, Thane West, Thane,', map: 'https://www.google.com/maps?cid=9283609379996708771&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF' },
+  { name: 'Andheri', address: '1st floor, Next PS Derma World, Block No. 101, Business Square, Andheri West', map: 'https://maps.google.com/?cid=13604775542025617229&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF' },
+  { name: 'Dadar', address: '1st Floor, Rukmini Niketan, 356/A, Ranade Rd, next to Post Office, Dadar West', map: 'https://www.google.com/maps?cid=8087010338739388916&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF' },
+  { name: 'Nerul', address: 'Railway Station, 302, A Wing Om Shivam Center, Sector 20, Nerul East', map: 'https://www.google.com/maps?cid=14429786613785825761&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF' },
+  { name: 'Kalyan', address: '101, Chandulal Joshi Plaza, above JK Burger, opp. Kalyan Railway Reservation Office, Kalyan', map: 'https://www.google.com/maps?cid=14036712009992886732&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF' },
+  { name: 'Borivali', address: 'Platform No. 3, Goyal Shopping Centre, 201, 2nd Floor, opp. BORIVALI RAILWAY STATION, A-Wing', map: 'https://www.google.com/maps?cid=4935355633078898530&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF' },
+  { name: 'Ghatkopar', address: 'Building no. 136, Vishal Pantnagar CHS Ltd, 102, near Vanita Vikas School, Pant Nagar, Ghatkopar East', map: 'https://maps.google.com/?cid=15535794852162666067&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF' },
   { name: 'Pune', address: 'Pune branch', map: 'PASTE_PUNE_MAP_LINK', soon: true },
 ]
 

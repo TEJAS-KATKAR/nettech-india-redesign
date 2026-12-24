@@ -6,6 +6,7 @@ import Universities from '../components/main/universities.jsx'
 import Choose from '../components/main/choose.jsx'
 import Branches from '../components/main/branches.jsx'
 import Placement from '../components/main/placement.jsx'
+import Testimonials from '../components/main/testimonials.jsx'
 
 const Home = () => {
   return (
@@ -17,6 +18,7 @@ const Home = () => {
         <Universities/>
         <Branches/>
         <Placement/>
+        <Testimonials/>
     </div>
   )
 }

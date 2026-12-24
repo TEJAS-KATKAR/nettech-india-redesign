@@ -70,8 +70,8 @@ const Recruiter = () => {
           from { transform: translateX(0); }
           to { transform: translateX(-50%); }
         }
-        .recruiter-track { animation: recruiter-scroll 45s linear infinite; }
-        .recruiter-box:hover .recruiter-track { animation-play-state: paused; }
+        .recruiter-track { animation: recruiter-scroll 55s linear infinite; }
+        {/*.recruiter-box:hover .recruiter-track { animation-play-state: paused; }*/}
         @media (prefers-reduced-motion: reduce) {
           .recruiter-track { animation: none; }
           .recruiter-box { overflow-x: auto; }

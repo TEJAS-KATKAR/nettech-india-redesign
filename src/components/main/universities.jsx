@@ -41,11 +41,13 @@ export default function Universities() {
           animation: slide-right 60s linear infinite;
         }
 
-        /* Pause both rows when user hovers over the section */
-        .marquee-box:hover .scroll-left,
-        .marquee-box:hover .scroll-right {
-          animation-play-state: paused;
-        }
+        {/* 
+          /* Pause both rows when user hovers over the section */
+          .marquee-box:hover .scroll-left,
+          .marquee-box:hover .scroll-right {
+            animation-play-state: paused;
+          }
+          */}
 
         .text-outline-blue {
           color: transparent;
