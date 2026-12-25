@@ -6,6 +6,7 @@ import Header from './components/main/header.jsx'
 import Footer from './components/footer/footer.jsx'
 import Placement from './pages/placements.jsx';
 import Blog from './pages/Blog.jsx';
+import CourseDetail from './pages/CourseDetail.jsx';
 
 // [x, y, colour]: x is left to right, y is top to bottom of the page
 const spots = [
@@ -16,6 +17,7 @@ const spots = [
   ['5%', '66%', '103, 208, 240, 0.26'],   // aqua
   ['95%', '82%', '180, 160, 255, 0.28'],  // lavender
   ['10%', '100%', '129, 152, 255, 0.25'], // blue
+  
 ]
 
 const background = spots
@@ -28,9 +30,9 @@ const pageRoutes = {
   '/': { title: 'Home', component: Home },
   '/about': { title: 'About Us', component: About },
   '/courses': { title: 'Courses' },
-  '/contact': { title: 'Contact Us', component: Contact},
-  '/blog': { title: 'Blog', component:Blog },
-  '/placement': { title: 'Placement', component:Placement },
+  '/contact': { title: 'Contact Us', component: Contact },
+  '/blog': { title: 'Blog', component: Blog },
+  '/placement': { title: 'Placement', component: Placement },
 }
 
 const EmptyPage = ({ title }) => (
@@ -42,6 +44,10 @@ const EmptyPage = ({ title }) => (
 
 const App = () => {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+  const courseSlug = pathname.startsWith('/courses/')
+    ? decodeURIComponent(pathname.replace('/courses/', ''))
+    : null
+
   const page = pageRoutes[pathname]
   const Page = page?.component
 
@@ -51,7 +57,13 @@ const App = () => {
       style={{ backgroundImage: background }}
     >
       <Header />
-      {Page ? <Page /> : <EmptyPage title="Page not found" />}
+      {courseSlug ? (
+        <CourseDetail slug={courseSlug} />
+      ) : Page ? (
+        <Page />
+      ) : (
+        <EmptyPage title={page?.title || 'Page not found'} />
+      )}
       <Footer />
     </div>
   )

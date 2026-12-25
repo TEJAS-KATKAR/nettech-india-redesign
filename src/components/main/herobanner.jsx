@@ -75,29 +75,32 @@ const HeroBanner = () => {
           </div>
         </div>
 
+       
         {/* Right */}
         <div className="flex flex-col">
-          <div className="w-full rounded-2xl border border-indigo-100 bg-white/70 p-4 shadow-lg shadow-indigo-900/5 backdrop-blur lg:ml-auto lg:w-[86%]">
-            <h2 className="mb-3 text-sm font-medium text-slate-500">POPULAR COURSE TRACKS</h2>
-            <ul className="space-y-2.5">
+          {/* Course tracks: hidden on phones, tilted in 3D */}
+          <div className="hidden w-full rounded-2xl border border-indigo-100 bg-white/70 py-6 px-3 mt-4 shadow-xl shadow-indigo-900/10 backdrop-blur [transform:perspective(900px)_rotateY(-15deg)] sm:block lg:ml-auto lg:w-[80%]">
+            <h2 className="mb-2 text-xs font-medium text-slate-500">POPULAR COURSE TRACKS</h2>
+            <ul className="space-y-2">
               {tracks.map((t) => (
-                <li key={t.name} className="flex items-center gap-3 rounded-xl border border-indigo-50 bg-white p-3 shadow-sm">
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${t.color}`}>
-                    <Icon className="h-5 w-5">{t.icon}</Icon>
+                <li key={t.name} className="flex items-center gap-2 rounded-lg border border-indigo-50 bg-white p-2 shadow-sm">
+                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-md ${t.color}`}>
+                    <Icon className="h-4 w-4">{t.icon}</Icon>
                   </span>
-                  <span className="text-sm font-medium">{t.name}</span>
-                  <span className={`ml-auto whitespace-nowrap rounded-full px-2.5 py-1 text-xs ${t.color}`}>{t.tag}</span>
+                  <span className="text-xs font-medium">{t.name}</span>
+                  <span className={`ml-auto whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] ${t.color}`}>{t.tag}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="mt-10 flex w-fit items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-5 py-3 text-xs font-medium text-blue-900 shadow-md sm:text-sm">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" />
+          {/* Live cohort: hidden on phones, tilted in 3D */}
+          <div className="mt-14 hidden w-fit items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-4 py-2 text-[11px] font-medium text-blue-900 shadow-lg [transform:perspective(600px)_rotateY(18deg)] sm:flex">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
             LIVE COHORT — ENROLLING FOR NEXT BATCH
           </div>
 
-          <div className="mt-6 w-fit self-end rounded-full border border-violet-200 bg-violet-50/80 px-5 py-3 text-xs text-indigo-800 sm:text-sm lg:mt-auto lg:mb-2">
+          <div className="mt-6 w-fit self-end rounded-full border border-violet-200 bg-violet-50/80 px-3 py-2 text-xs text-indigo-800 sm:text-sm lg:mt-auto lg:mb-2">
             Placement-Ready Portfolio • 1:1 Mentorship
           </div>
         </div>

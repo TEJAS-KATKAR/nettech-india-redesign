@@ -65,7 +65,7 @@ const Testimonials = () => {
 
           return (
             <article
-              key={r.name}
+              key={`${r.name}-${r.course}-${i}`}
               onClick={() => goTo(i)}
               aria-hidden={!isActive}
               className={`w-[85%] justify-self-center rounded-2xl border bg-white p-5 transition-all duration-500 [grid-area:1/1] sm:w-[60%] lg:w-[31%] lg:p-6 ${
@@ -102,7 +102,7 @@ const Testimonials = () => {
         <div className="flex max-w-[200px] flex-wrap justify-center gap-1.5 sm:max-w-none">
           {reviews.map((r, i) => (
             <button
-              key={r.name}
+              key={`${r.name}-${r.course}-${i}`}
               onClick={() => goTo(i)}
               aria-label={`Go to review ${i + 1}`}
               className={`h-2 w-2 rounded-full ${i === active ? 'bg-indigo-600' : 'bg-slate-300'}`}
