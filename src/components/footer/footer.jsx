@@ -11,7 +11,14 @@ const courses = [
   'MERN Stack Development',
 ]
 
-const quickLinks = ['Home', 'Courses', 'Certifications', 'Placements', 'Contact']
+const quickLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Courses', href: '/courses' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Placement', href: '/placement' },
+  { label: 'Contact Us', href: '/contact' },
+]
 
 const emails = ['info@nettechindia.com', 'hr@nettechindia.com', 'placement@nettechindia.com']
 
@@ -44,7 +51,7 @@ const Footer = () => {
             </p>
           </div>
 
-          <a href="#" className="flex w-fit items-center gap-3 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-indigo-100">
+          <a href="/contact" className="flex w-fit items-center gap-3 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-indigo-100">
             Book a Free Demo <ArrowRight className="h-4 w-4" />
           </a>
         </div>
@@ -54,14 +61,14 @@ const Footer = () => {
           <div>
             <h3 className={heading}>TRENDING COURSES</h3>
             <ul className="list-disc space-y-3 pl-4 marker:text-slate-600">
-              {courses.map((c) => <li key={c}><a href="#" className={link}>{c}</a></li>)}
+              {courses.map((c) => <li key={c}><a href="/courses" className={link}>{c}</a></li>)}
             </ul>
           </div>
 
           <div>
             <h3 className={heading}>QUICK LINKS</h3>
             <ul className="list-disc space-y-3 pl-4 marker:text-slate-600">
-              {quickLinks.map((q) => <li key={q}><a href="#" className={link}>{q}</a></li>)}
+              {quickLinks.map((q) => <li key={q.href}><a href={q.href} className={link}>{q.label}</a></li>)}
             </ul>
           </div>
 

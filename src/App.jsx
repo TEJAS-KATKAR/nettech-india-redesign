@@ -1,7 +1,11 @@
 import React from 'react'
 import Home from './pages/Home.jsx';
+import About from './pages/Aboutus.jsx'
+import Contact from './pages/contact.jsx';
 import Header from './components/main/header.jsx'
 import Footer from './components/footer/footer.jsx'
+import Placement from './pages/placements.jsx';
+import Blog from './pages/Blog.jsx';
 
 // [x, y, colour]: x is left to right, y is top to bottom of the page
 const spots = [
@@ -20,14 +24,34 @@ const background = spots
   )
   .join(', ')
 
+const pageRoutes = {
+  '/': { title: 'Home', component: Home },
+  '/about': { title: 'About Us', component: About },
+  '/courses': { title: 'Courses' },
+  '/contact': { title: 'Contact Us', component: Contact},
+  '/blog': { title: 'Blog', component:Blog },
+  '/placement': { title: 'Placement', component:Placement },
+}
+
+const EmptyPage = ({ title }) => (
+  <main className="mx-auto flex min-h-[55vh] w-[92%] flex-col items-center justify-center py-16 text-center text-slate-900 lg:w-[85%]">
+    <h1 className="text-4xl font-bold">{title}</h1>
+    <p className="mt-3 max-w-xl text-slate-600">This page is ready to be filled in. Please check back soon.</p>
+  </main>
+)
+
 const App = () => {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+  const page = pageRoutes[pathname]
+  const Page = page?.component
+
   return (
     <div
       className="min-h-screen bg-white"
       style={{ backgroundImage: background }}
     >
       <Header />
-      <Home/>
+      {Page ? <Page /> : <EmptyPage title="Page not found" />}
       <Footer />
     </div>
   )
