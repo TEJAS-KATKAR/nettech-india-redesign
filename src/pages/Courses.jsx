@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Layers, Search, Sparkles, X } from "lucide-react";
-import CourseCard from "../components/course/coursecard";
+import CourseCard from "../components/course/CourseCard.jsx";
 import CourseFinderQuiz from "../components/course/CourseFinderQuiz";
 import { CATEGORIES, coursesData } from "../data/coursesData";
 
