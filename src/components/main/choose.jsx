@@ -1,4 +1,3 @@
-import React from 'react'
 import { Briefcase, Play, Users, TrendingUp, ShieldCheck, ArrowRight } from 'lucide-react'
 import logo3d from '../../assets/chooseNT.webp'
 
@@ -96,7 +95,7 @@ const Choose = () => {
         </ul>
       </div>
 
-      <a href="#" className="mt-10 inline-flex items-center gap-3 rounded-full bg-slate-950 px-8 py-4 text-sm font-medium text-white shadow-xl shadow-indigo-500/30 transition hover:-translate-y-1">
+      <a href="/courses" className="mt-10 inline-flex items-center gap-3 rounded-full bg-slate-950 px-8 py-4 text-sm font-medium text-white shadow-xl shadow-indigo-500/30 transition hover:-translate-y-1">
         Explore Courses <ArrowRight className="h-4 w-4" />
       </a>
     </section>

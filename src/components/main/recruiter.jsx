@@ -1,4 +1,3 @@
-import React, { useState } from 'react'
 
 // Each entry is one column. Numbers match recruiter1.png to recruiter20.png
 const columns = [
@@ -40,9 +39,9 @@ const files = import.meta.glob('../../assets/recruiters/*.{png,jpg,jpeg,webp,svg
     const src = logos[`recruiter${id}`]
   
     return (
-      <div className="flex min-h-0 flex-1 items-center justify-center rounded-2xl border border-indigo-100 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-900/10">
+      <div className="group flex min-h-0 flex-1 items-center justify-center rounded-2xl border border-indigo-100 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-900/10">
         {src ? (
-          <img src={src} alt={`Recruiter ${id}`} className="max-h-full max-w-full object-contain" />
+          <img src={src} alt={`Recruiter ${id}`} className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />
         ) : (
           <span className="text-sm font-semibold text-slate-400">Recruiter {id}</span>
         )}

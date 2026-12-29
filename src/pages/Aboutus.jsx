@@ -1,8 +1,6 @@
-import React from "react";
 import {
   Award,
   Briefcase,
-  Building2,
   CheckCircle2,
   Code2,
   Compass,

@@ -1,4 +1,3 @@
-import React from 'react'
 import {Play} from 'lucide-react'
 
 const tracks = [
@@ -50,18 +49,16 @@ const HeroBanner = () => {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-slate-600 sm:text-sm">
-            <span className="flex items-center gap-2">
-              <img src="/skill-india.png" alt="" className="h-7 w-auto" />
+            <span className="rounded-full border border-indigo-100 bg-white/70 px-3 py-2 font-medium shadow-sm">
               RECOGNIZED BY SKILL INDIA
             </span>
-            <span className="flex items-center gap-2">
-              <img src="/nasscom.png" alt="" className="h-5 w-auto" />
+            <span className="rounded-full border border-indigo-100 bg-white/70 px-3 py-2 font-medium shadow-sm">
               NASSCOM ASSOCIATE PARTNER
             </span>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
-            <a href="#" className="rounded-full bg-slate-900 px-8 py-4 text-sm font-medium text-white hover:bg-slate-700">
+            <a href="/courses" className="rounded-full bg-slate-900 px-8 py-4 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-slate-700">
               Explore Courses →
             </a>
             <button

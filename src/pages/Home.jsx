@@ -1,4 +1,3 @@
-import React from 'react'
 import HeroBanner from '../components/main/herobanner.jsx'
 import Recruiter from '../components/main/recruiter.jsx'
 import Course from '../components/main/courses.jsx'

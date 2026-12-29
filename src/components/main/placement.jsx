@@ -1,4 +1,3 @@
-import React from 'react'
 import { ArrowRight } from 'lucide-react'
 
 const students = [
@@ -60,7 +59,7 @@ const Placement = () => {
       </ul>
 
       <a
-        href="#"
+        href="/placement"
         className="mt-9 inline-flex items-center gap-3 rounded-lg bg-[#173a66] px-6 py-3 text-sm font-medium text-white shadow-lg shadow-slate-900/20 transition hover:bg-[#0f2a4d]"
       >
         View More Placements <ArrowRight className="h-4 w-4" />

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import { useState, useRef } from 'react'
 import {
   ArrowLeft, ArrowRight, Clock, SignalHigh, ShieldCheck, Cloud, Code, BrainCircuit,
   TrendingUp, Network, Database, Calculator, Megaphone, Compass,
@@ -17,16 +17,16 @@ for (const path in files) {
 
 // Order matters: first entry uses course1, second uses course2, and so on
 const courses = [
-    { domain: 'Cloud Computing', title: 'Cloud Computing with AI', line: 'Build. Deploy. Scale.', icon: Cloud },
-    { domain: 'Cyber Security', title: 'Cyber Security with AI', line: 'Learn. Secure. Grow.', icon: ShieldCheck },
-    { domain: 'Web Development', title: 'Software with AI', line: 'Code. Create. Innovate.', icon: Code },
-    { domain: 'Data Science', title: 'Data Science with AI', line: 'Analyse. Predict. Decide.', icon: TrendingUp },
-    { domain: 'AI & ML', title: 'AI & Machine Learning', line: 'Train. Test. Deploy.', icon: BrainCircuit },
-    { domain: 'Networking', title: 'Networking', line: 'Connect. Configure. Manage.', icon: Network },
-    { domain: 'Accounts & Finance', title: 'Accounts & Finance', line: 'Build a career in finance.', icon: Calculator },
-    { domain: 'CAD/CAM/CAE', title: 'CAD/CAM/CAE', line: 'Design. Simulate. Build.', icon: Compass },
-    { domain: 'SAP', title: 'SAP Certification', line: 'Get Certified. Grow Faster.', icon: Database },
-    { domain: 'Digital Marketing', title: 'Digital Marketing with AI', line: 'Plan. Promote. Grow.', icon: Megaphone },
+    { domain: 'Cloud Computing', title: 'Cloud Computing with AI', slug: 'cloud-computing-with-ai', line: 'Build. Deploy. Scale.', icon: Cloud },
+    { domain: 'Cyber Security', title: 'Cyber Security with AI', slug: 'cyber-security-with-ai', line: 'Learn. Secure. Grow.', icon: ShieldCheck },
+    { domain: 'Web Development', title: 'Software with AI', slug: 'full-stack-web-dev', line: 'Code. Create. Innovate.', icon: Code },
+    { domain: 'Data Science', title: 'Data Science with AI', slug: 'diploma-in-data-science', line: 'Analyse. Predict. Decide.', icon: TrendingUp },
+    { domain: 'AI & ML', title: 'AI & Machine Learning', slug: 'machine-learning', line: 'Train. Test. Deploy.', icon: BrainCircuit },
+    { domain: 'Networking', title: 'Networking', slug: 'networking', line: 'Connect. Configure. Manage.', icon: Network },
+    { domain: 'Accounts & Finance', title: 'Accounts & Finance', slug: 'accounting-and-finance', line: 'Build a career in finance.', icon: Calculator },
+    { domain: 'CAD/CAM/CAE', title: 'CAD/CAM/CAE', slug: 'civil-cad', line: 'Design. Simulate. Build.', icon: Compass },
+    { domain: 'SAP', title: 'SAP Certification', slug: 'sap-fico', line: 'Get Certified. Grow Faster.', icon: Database },
+    { domain: 'Digital Marketing', title: 'Digital Marketing with AI', slug: 'digital-marketing-with-ai', line: 'Plan. Promote. Grow.', icon: Megaphone },
   ];
 
 const features = [
@@ -37,6 +37,7 @@ const features = [
 ]
 
 const total = courses.length + 1 // + the final "view all" slide
+const courseHref = (slug) => `/courses/${slug}`
 
 const CourseCard = ({ course, number, active }) => {
   const image = images[`course${number}`]
@@ -44,8 +45,8 @@ const CourseCard = ({ course, number, active }) => {
 
   return (
     <div className="flex h-full flex-col p-3 lg:p-4">
-      <div className="relative aspect-[2/1] overflow-hidden rounded-xl bg-gradient-to-br from-slate-700 to-slate-900">
-        {image && <img src={image} alt={course.domain} className="h-full w-full object-cover" />}
+      <div className="group relative aspect-[2/1] overflow-hidden rounded-xl bg-gradient-to-br from-slate-700 to-slate-900">
+        {image && <img src={image} alt={course.domain} className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -63,7 +64,7 @@ const CourseCard = ({ course, number, active }) => {
           <p className="mt-1 text-sm text-slate-600">{course.line}</p>
         </div>
         <a
-          href="#"
+          href={courseHref(course.slug)}
           tabIndex={active ? 0 : -1}
           aria-label={`Open ${course.title}`}
           className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition ${active ? 'bg-slate-950 text-white' : 'bg-slate-200 text-slate-900'}`}
@@ -112,7 +113,7 @@ const Course = () => {
             Gain industry-relevant skills with expert-led courses, designed to make you job-ready in today's tech-driven world.
           </p>
         </div>
-        <a href="#" className="flex items-center gap-3 rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white hover:bg-slate-700">
+        <a href="/courses" className="flex items-center gap-3 rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-slate-700">
           View All Courses <ArrowRight className="h-4 w-4" />
         </a>
       </div>
@@ -148,7 +149,7 @@ const Course = () => {
                   <div className="flex h-full min-h-72 flex-col items-center justify-center gap-4 p-8 text-center">
                     <h3 className="text-2xl font-bold">Want to see more?</h3>
                     <p className="text-sm text-slate-600">To see more courses, click View All Courses.</p>
-                    <a href="#" tabIndex={isActive ? 0 : -1} className="rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white">
+                    <a href="/courses" tabIndex={isActive ? 0 : -1} className="rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white">
                       View All Courses →
                     </a>
                   </div>

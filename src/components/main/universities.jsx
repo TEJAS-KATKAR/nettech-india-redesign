@@ -1,4 +1,3 @@
-import React from "react";
 import { Globe, Users, ArrowRight } from "lucide-react";
 
 const universityFiles = import.meta.glob(
@@ -76,13 +75,13 @@ export default function Universities() {
             {[...TOP_ROW, ...TOP_ROW].map((item, idx) => (
               <div
                 key={`top-${item.id}-${idx}`}
-                className="flex h-20 w-40 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:h-24 sm:w-48"
+                className="group flex h-20 w-40 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-md sm:h-24 sm:w-48"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  className="max-h-12 w-auto max-w-full object-contain sm:max-h-14"
+                  className="max-h-12 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-110 sm:max-h-14"
                 />
               </div>
             ))}
@@ -93,13 +92,13 @@ export default function Universities() {
             {[...BOTTOM_ROW, ...BOTTOM_ROW].map((item, idx) => (
               <div
                 key={`bottom-${item.id}-${idx}`}
-                className="flex h-20 w-40 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:h-24 sm:w-48"
+                className="group flex h-20 w-40 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-md sm:h-24 sm:w-48"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  className="max-h-12 w-auto max-w-full object-contain sm:max-h-14"
+                  className="max-h-12 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-110 sm:max-h-14"
                 />
               </div>
             ))}
@@ -124,7 +123,7 @@ export default function Universities() {
 
           <div className="flex shrink-0 items-center gap-3">
             <a
-              href="/enquiry"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800"
             >
               Enroll Now

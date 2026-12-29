@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import { useState, useRef } from 'react'
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react'
 
 const colors = ['bg-cyan-700/70', 'bg-slate-500', 'bg-indigo-950', 'bg-teal-700', 'bg-violet-700', 'bg-sky-800']
@@ -114,9 +114,6 @@ const Testimonials = () => {
         </button>
       </div>
 
-      <a href="#" className="mt-7 inline-flex items-center gap-3 rounded-lg bg-slate-900 px-6 py-3 text-sm font-medium text-white hover:bg-slate-700">
-        Read More Reviews <ArrowRight className="h-4 w-4" />
-      </a>
     </section>
   )
 }

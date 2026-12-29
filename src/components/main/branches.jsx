@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { MapPin, ArrowRight } from 'lucide-react'
 
 const files = import.meta.glob('../../assets/branches/*.{png,jpg,jpeg,webp,avif}', {
@@ -87,9 +87,9 @@ const Branches = () => {
     
             {/* Image panel */}
             <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-1 shadow-xl shadow-indigo-900/10 lg:rounded-3xl lg:p-2">
-              <div className="relative flex h-full min-h-[340px] flex-col justify-between gap-3 overflow-hidden rounded-xl bg-gradient-to-br from-slate-300 to-slate-500 p-2 sm:p-4 lg:min-h-[480px] lg:rounded-2xl lg:p-5">
+              <div className="group relative flex h-full min-h-[340px] flex-col justify-between gap-3 overflow-hidden rounded-xl bg-gradient-to-br from-slate-300 to-slate-500 p-2 sm:p-4 lg:min-h-[480px] lg:rounded-2xl lg:p-5">
                 {image && (
-                  <img key={active} src={image} alt={`${branch.name} campus`} className="absolute inset-0 h-full w-full object-cover" />
+                  <img key={active} src={image} alt={`${branch.name} campus`} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
                 )}
     
                 <div className="relative flex w-fit items-center gap-1 rounded-lg bg-white/85 px-2 py-1 text-[10px] font-semibold shadow backdrop-blur sm:gap-2 sm:rounded-xl sm:px-4 sm:py-2 sm:text-base">
