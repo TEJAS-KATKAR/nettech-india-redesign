@@ -10,7 +10,6 @@
 
 .mobile-solid-outline {
   color: #6366f1;
-  -webkit-text-stroke: 0;
 }
 
 @media (min-width: 640px) {
@@ -20,6 +19,10 @@
 }
 
 @media (max-width: 639px) {
+  .mobile-solid-outline {
+    -webkit-text-stroke: 0 !important;
+  }
+
   .text-outline-blue {
     color: #6366f1 !important;
     -webkit-text-stroke: 0 !important;
