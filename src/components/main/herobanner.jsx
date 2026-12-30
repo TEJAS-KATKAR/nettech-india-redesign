@@ -32,7 +32,7 @@ const HeroBanner = () => {
           </div>
 
           <p className="mt-2 text-[clamp(4rem,6.4vw,10.5rem)] font-extrabold leading-none tracking-tight">
-            Net<span className="text-transparent [-webkit-text-stroke:2px_#2545c4]">Tech</span>
+            Net<span className="hero-tech-word">Tech</span>
           </p>
 
           <h1 className="mt-5 text-[clamp(1.75rem,2.6vw,4.25rem)] font-semibold leading-tight">

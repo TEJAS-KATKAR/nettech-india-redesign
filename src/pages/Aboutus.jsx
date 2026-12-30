@@ -13,6 +13,9 @@ import {
   ArrowRight,
   Image as ImageIcon,
 } from "lucide-react";
+import about1 from "../assets/about1.webp";
+import about2 from "../assets/about2.webp";
+import about3 from "../assets/about3.webp";
 
 const STATS = [
   { value: "80,000+", label: "Certified Students", icon: Users },
@@ -77,6 +80,7 @@ const ZIGZAG_SECTIONS = [
     badge: "Campus Life",
     title: "Events",
     label: "Events Img",
+    image: about1,
     // false = text on left, image on right
     reverse: false,
     paragraphs: [
@@ -90,6 +94,7 @@ const ZIGZAG_SECTIONS = [
     badge: "Career Outcomes",
     title: "Placed Students",
     label: "Placed Students Img",
+    image: about2,
     // true = image on left, text on right
     reverse: true,
     paragraphs: [
@@ -103,6 +108,7 @@ const ZIGZAG_SECTIONS = [
     badge: "Modern Facilities",
     title: "Infrastructure",
     label: "Infrastructure Img",
+    image: about3,
     // false = text on left, image on right
     reverse: false,
     paragraphs: [
@@ -385,19 +391,14 @@ export default function About() {
                 </div>
               </div>
 
-              {/* Placeholder Image Column — stays compact on mobile, larger on desktop */}
+              {/* Image Column — stays compact on mobile, larger on desktop */}
               <div className="w-[38%] shrink-0 sm:w-[42%] lg:w-[44%]">
-                <div className="relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-slate-100 p-2 text-center shadow-inner sm:aspect-[16/10] sm:rounded-2xl sm:p-6">
-                  <div className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-lg bg-white text-indigo-600 shadow-xs sm:mb-2 sm:h-12 sm:w-12 sm:rounded-xl">
-                    <ImageIcon className="h-4 w-4 sm:h-6 sm:w-6" />
-                  </div>
-                  <p className="text-[10px] font-bold text-slate-800 sm:text-sm">
-                    {sec.label}
-                  </p>
-                  <p className="mt-0.5 hidden text-xs text-slate-500 sm:block">
-                    Replace with your image
-                  </p>
-                </div>
+                <img
+                  src={sec.image}
+                  alt={sec.title}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full rounded-xl object-cover shadow-inner sm:aspect-[16/10] sm:rounded-2xl"
+                />
               </div>
             </div>
           ))}

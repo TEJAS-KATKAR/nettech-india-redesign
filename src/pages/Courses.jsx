@@ -1,13 +1,20 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { ArrowRight, Layers, Search, Sparkles, X } from "lucide-react";
 import CourseCard from "../components/course/CourseCard.jsx";
 import { CATEGORIES, coursesData } from "../data/coursesData";
 
 export default function Courses() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [typeFilter, setTypeFilter] = useState("All"); // "All" | "Bundle" | "Single"
-  const [visibleCount, setVisibleCount] = useState(12);
+  const savedState = useMemo(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem("course-list-return") || "null");
+    } catch {
+      return null;
+    }
+  }, []);
+  const [searchQuery, setSearchQuery] = useState(savedState?.searchQuery || "");
+  const [activeCategory, setActiveCategory] = useState(savedState?.activeCategory || "All");
+  const [typeFilter, setTypeFilter] = useState(savedState?.typeFilter || "All");
+  const [visibleCount, setVisibleCount] = useState(savedState?.visibleCount || 12);
   const [selectedSlugs, setSelectedSlugs] = useState([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
@@ -52,6 +59,22 @@ export default function Courses() {
 
   const visibleCourses = filteredCourses.slice(0, visibleCount);
 
+  useLayoutEffect(() => {
+    if (!savedState) return;
+    window.scrollTo(0, savedState.scrollY || 0);
+    sessionStorage.removeItem("course-list-return");
+  }, [savedState]);
+
+  const rememberCourseList = () => {
+    sessionStorage.setItem("course-list-return", JSON.stringify({
+      searchQuery,
+      activeCategory,
+      typeFilter,
+      visibleCount,
+      scrollY: window.scrollY,
+    }));
+  };
+
   const selectedCourses = useMemo(
     () => coursesData.filter((c) => selectedSlugs.includes(c.slug)),
     [selectedSlugs]
@@ -84,12 +107,7 @@ export default function Courses() {
 
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
             Explore Our{" "}
-            <span
-              className="text-transparent"
-              style={{
-                WebkitTextStroke: "1.5px #334155",
-              }}
-            >
+            <span className="mobile-solid-outline text-transparent [-webkit-text-stroke:1.5px_#334155]">
               Courses
             </span>
           </h1>
@@ -200,6 +218,7 @@ export default function Courses() {
                 isCompared={selectedSlugs.includes(course.slug)}
                 compareDisabled={selectedSlugs.length >= 3}
                 onToggleCompare={handleToggleCompare}
+                onNavigate={rememberCourseList}
               />
             ))}
           </div>

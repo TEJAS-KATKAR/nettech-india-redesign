@@ -27,7 +27,7 @@ const Placement = () => {
         SUCCESS STORIES • NETTECH INDIA
       </p>
       <h2 className="mt-3 text-[clamp(2.25rem,4vw,5rem)] font-extrabold leading-tight tracking-tight">
-        Our Placed <span className="text-transparent [-webkit-text-stroke:1.5px_#0f172a]">Students</span>
+        Our Placed <span className="mobile-solid-outline text-transparent [-webkit-text-stroke:1.5px_#0f172a]">Students</span>
       </h2>
       <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 sm:text-base lg:text-lg">
         Celebrating our graduates who launched rewarding careers at leading companies nationwide.

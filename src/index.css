@@ -4,6 +4,28 @@
   --font-inter: "Inter", sans-serif;
 }
 
+.hero-tech-word {
+  color: #6366f1;
+}
+
+.mobile-solid-outline {
+  color: #6366f1;
+  -webkit-text-stroke: 0;
+}
+
+@media (min-width: 640px) {
+  .mobile-solid-outline {
+    color: transparent;
+  }
+}
+
+@media (max-width: 639px) {
+  .text-outline-blue {
+    color: #6366f1 !important;
+    -webkit-text-stroke: 0 !important;
+  }
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(129, 140, 248, 0.7) transparent;

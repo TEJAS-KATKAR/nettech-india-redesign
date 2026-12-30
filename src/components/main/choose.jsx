@@ -66,7 +66,7 @@ const Choose = () => {
         <span className="h-px w-16 bg-slate-400 sm:w-48" />
       </div>
       <h2 className="mt-6 text-[clamp(2.25rem,4.5vw,5.5rem)] font-extrabold leading-tight tracking-tight text-slate-950">
-        Built for Your <span className="text-transparent [-webkit-text-stroke:1.5px_#020617]">Career</span>
+        Built for Your <span className="mobile-solid-outline text-transparent [-webkit-text-stroke:1.5px_#020617]">Career</span>
       </h2>
       <p className="mx-auto mt-3 max-w-2xl text-slate-600 lg:text-lg">
         More than just courses — we're your partner in building a successful career with practical skills and real-world learning.

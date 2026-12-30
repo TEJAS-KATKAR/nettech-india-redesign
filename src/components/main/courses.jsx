@@ -107,7 +107,7 @@ const Course = () => {
             OUR COURSES
           </p>
           <h2 className="mt-2 text-[clamp(2.25rem,4vw,5rem)] font-extrabold leading-tight tracking-tight">
-            Job Ready <span className="text-transparent [-webkit-text-stroke:1.5px_#0f172a]">Courses</span>
+            Job Ready <span className="mobile-solid-outline text-transparent [-webkit-text-stroke:1.5px_#0f172a]">Courses</span>
           </h2>
           <p className="mt-2 max-w-xl text-slate-600">
             Gain industry-relevant skills with expert-led courses, designed to make you job-ready in today's tech-driven world.

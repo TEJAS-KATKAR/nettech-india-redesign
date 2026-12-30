@@ -43,7 +43,7 @@ const Testimonials = () => {
     <section className="mx-auto w-[92%] py-14 text-center text-slate-900 lg:w-[85%]">
       <p className="text-xs font-medium tracking-widest text-slate-500 sm:text-sm">TESTIMONIALS • NETTECH INDIA</p>
       <h2 className="mt-3 text-[clamp(2.25rem,4vw,5rem)] font-extrabold leading-tight tracking-tight">
-        Student <span className="text-transparent [-webkit-text-stroke:1.5px_#3b3f9f]">Testimonials</span>
+        Student <span className="mobile-solid-outline text-transparent [-webkit-text-stroke:1.5px_#3b3f9f]">Testimonials</span>
       </h2>
 
       <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2 text-sm shadow-sm">

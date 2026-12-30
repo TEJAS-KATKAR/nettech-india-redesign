@@ -157,7 +157,7 @@ export default function CourseDetail({ slug }) {
             </div>
 
             {/* Right Visual Card */}
-            <div className="relative min-h-[260px] border-t border-indigo-100 bg-slate-900 lg:col-span-5 lg:min-h-full lg:border-t-0 lg:border-l">
+            <div className="relative h-[280px] overflow-hidden border-t border-indigo-100 bg-slate-900 lg:col-span-5 lg:h-[460px] lg:border-t-0 lg:border-l">
               <img
                 src={course.image || FALLBACK_IMAGE}
                 alt={course.title}

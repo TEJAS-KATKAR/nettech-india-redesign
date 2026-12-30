@@ -40,7 +40,7 @@ const Branches = () => {
               OUR NETWORK <span className="mx-2">•</span> ACROSS MUMBAI & PUNE
             </p>
             <h2 className="mt-3 text-[clamp(2.25rem,4.5vw,5.5rem)] font-extrabold leading-tight tracking-tight">
-              Our <span className="text-transparent [-webkit-text-stroke:1.5px_#2b3fae] sm:[-webkit-text-stroke:2px_#2b3fae]">Branches</span>
+              Our <span className="mobile-solid-outline text-transparent [-webkit-text-stroke:1.5px_#2b3fae] sm:[-webkit-text-stroke:2px_#2b3fae]">Branches</span>
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 sm:text-base lg:text-lg">
               State-of-the-art training facilities equipped with modern IT labs, expert trainers, and dedicated learning spaces.

@@ -11,6 +11,7 @@ export default function CourseCard({
   isCompared = false,
   compareDisabled = false,
   onToggleCompare,
+  onNavigate,
 }) {
   if (!course) return null;
 
@@ -27,6 +28,12 @@ export default function CourseCard({
           : "border-indigo-100/90 hover:border-indigo-300"
       }`}
     >
+      <a
+        href={href}
+        onClick={onNavigate}
+        aria-label={`View ${course.title} details`}
+        className="absolute inset-0 z-10 rounded-3xl"
+      />
       <div>
         {/* Top Row: Badges + Compact Compare Pill */}
         <div className="flex items-start justify-between gap-2">
@@ -51,7 +58,7 @@ export default function CourseCard({
               onClick={() => onToggleCompare(course)}
               disabled={!isCompared && compareDisabled}
               aria-pressed={isCompared}
-              className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+              className={`relative z-20 inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
                 isCompared
                   ? "border-[#1f3fae] bg-[#1f3fae] text-white"
                   : compareDisabled
@@ -75,7 +82,7 @@ export default function CourseCard({
 
         {/* Title */}
         <h3 className="mt-4 text-lg font-bold tracking-tight text-slate-900 transition group-hover:text-[#1f3fae] sm:text-xl">
-          <a href={href}>{course.title}</a>
+          <a className="relative z-20" href={href} onClick={onNavigate}>{course.title}</a>
         </h3>
 
         {/* Meta Chips */}
@@ -128,7 +135,8 @@ export default function CourseCard({
         </span>
         <a
           href={href}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f3fae] transition group-hover:gap-2"
+          onClick={onNavigate}
+          className="relative z-20 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f3fae] transition group-hover:gap-2"
         >
           View Details
           <ArrowRight className="h-4 w-4" />
