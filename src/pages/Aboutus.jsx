@@ -76,6 +76,7 @@ const NON_IT_COURSES = [
 // Zig-zag sections: alternating text/image sides even on mobile
 const ZIGZAG_SECTIONS = [
   {
+    
     id: "events",
     badge: "Campus Life",
     title: "Events",
